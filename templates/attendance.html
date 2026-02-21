@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+</head>
+<body>
+    <h2>Mark Attendance</h2>
+
+    <form method="post">
+        <label>Date:</label><br>
+        <input type="text" name="date" placeholder="DD-MM-YYYY" required><br><br>
+
+        {% for s in students %}
+            <p>{{s[1]}} ({{s[2]}})</p>
+            <select name="{{s[2]}}">
+                <option value="P">Present</option>
+                <option value="A">Absent</option>
+            </select>
+            <br><br>
+        {% endfor %}
+
+        <button type="submit">Save Attendance</button>
+    </form>
+
+    <br>
+    <a href="/">Go Back</a>
+</body>
+</html>

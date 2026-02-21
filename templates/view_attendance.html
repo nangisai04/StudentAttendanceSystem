@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Records</title>
+</head>
+<body>
+<h2>Attendance Records</h2>
+
+<table border="1">
+<tr>
+<th>Date</th>
+<th>Roll</th>
+<th>Status</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">Back</a>
+</body>
+</html>

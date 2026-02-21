@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Students</title>
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            padding: 40px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            max-width: 900px;
+            margin: auto;
+            color: black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(45deg, #1e90ff, #00bfff);
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .pass {
+            color: white;
+            background: #28a745;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: white;
+            background: #dc3545;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background: red;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: darkred;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>🎓 All Students List</h2>
+
+<div class="table-box">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Attendance (%)</th>
+        <th>Result</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+
+        {% if s[3] == 'Pass' %}
+            <td><span class="pass">Pass</span></td>
+        {% else %}
+            <td><span class="fail">Fail</span></td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<a href="/dashboard" class="back-btn">⬅ Back Dashboard</a>
+
+</body>
+</html>

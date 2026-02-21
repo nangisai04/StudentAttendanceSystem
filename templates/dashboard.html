@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: bgmove 12s infinite alternate;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        @keyframes bgmove {
+            0% {background-position: 0% 50%;}
+            100% {background-position: 100% 50%;}
+        }
+
+        .glass-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .dashboard-card {
+            border-radius: 18px;
+            color: white;
+            padding: 25px;
+            height: 180px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dashboard-card:hover {
+            transform: scale(1.06);
+        }
+
+        .card-blue {
+            background: linear-gradient(45deg, #2196f3, #00bcd4);
+        }
+
+        .card-green {
+            background: linear-gradient(45deg, #00c853, #76ff03);
+        }
+
+        .card-orange {
+            background: linear-gradient(45deg, #ff6f00, #ffcc00);
+        }
+
+        .card-purple {
+            background: linear-gradient(45deg, #9c27b0, #e040fb);
+        }
+
+        .btn-round {
+            background: rgba(255,255,255,0.25);
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .btn-round:hover {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5 glass-box">
+
+    <h2 class="text-white mb-4">🎓 Admin Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- Total Students -->
+        <div class="col-md-3">
+            <div class="dashboard-card card-blue text-center">
+                <div>
+                    <h5><i class="fa fa-users"></i> Total Students</h5>
+                    <h1>{{ total_students }}</h1>
+                </div>
+                <a href="/students" class="btn-round">View Students</a>
+            </div>
+        </div>
+
+        <!-- Good Attendance -->
+        <div class="col-md-3">
+            <div class="dashboard-card card-green text-center">
+                <div>
+                    <h5><i class="fa fa-check-circle"></i> Good Attendance</h5>
+                    <h1>{{ good_attendance }}</h1>
+                </div>
+                <button class="btn-round">View Report</button>
+            </div>
+        </div>
+
+        <!-- Passed Students -->
+        <div class="col-md-3">
+            <div class="dashboard-card card-orange text-center">
+                <div>
+                    <h5><i class="fa fa-graduation-cap"></i> Passed Students</h5>
+                    <h1>{{ passed_students }}</h1>
+                </div>
+                <button class="btn-round">View Results</button>
+            </div>
+        </div>
+
+        <!-- Failed Students -->
+        <div class="col-md-3">
+            <div class="dashboard-card card-purple text-center">
+                <div>
+                    <h5><i class="fa fa-times-circle"></i> Failed Students</h5>
+                    <h1>{{ failed_students }}</h1>
+                </div>
+                <button class="btn-round">View List</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="/add_student" class="btn btn-primary">➕ Add Student</a>
+        <a href="/students" class="btn btn-info">📋 View Students</a>
+        <a href="/logout" class="btn btn-danger">🚪 Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>
